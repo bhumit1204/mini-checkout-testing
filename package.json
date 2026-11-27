@@ -1,17 +1,15 @@
 {
-  "name": "mini-checkout-testing",
+  "name": "lumen-mini-checkout",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "private": true,
+  "description": "Two-product checkout and browser QA assignment",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "http-server": "^14.1.1"
+    "@playwright/test": "1.55.0"
   }
 }

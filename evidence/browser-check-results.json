@@ -1,0 +1,38 @@
+{
+  "browser": "System Chromium, Playwright Python client",
+  "checks": [
+    [
+      "DEF-01 product prices have one displayed value",
+      "PASS"
+    ],
+    [
+      "DEF-02 field-level name error visible and cart preserved",
+      "PASS"
+    ],
+    [
+      "Manual MT-01 empty cart & blank name show both errors",
+      "PASS"
+    ],
+    [
+      "Sequential typing 10 keeps focus and exact total",
+      "PASS"
+    ],
+    [
+      "Quantity 0 removes row only after commit/blur",
+      "PASS"
+    ],
+    [
+      "Exact mixed paise totals",
+      "PASS"
+    ],
+    [
+      "Manual MT-02 rapid double-click yields one reference and reset works",
+      "PASS"
+    ],
+    [
+      "Successful checkout after validation preserves cart and accepts corrected name",
+      "PASS"
+    ]
+  ],
+  "errors": []
+}
