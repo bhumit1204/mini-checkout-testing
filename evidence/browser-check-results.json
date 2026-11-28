@@ -1,18 +1,59 @@
 {
   "type": "automated smoke check (not manual testing)",
   "tool": "Playwright, Python client",
-  "browser": "System Chromium",
-  "date": "2026-11-28",
-  "note": "Independent extra check alongside the main JavaScript Playwright suite. Check names are mapped to the matching IDs in TEST_PLAN.md.",
+  "script": "extra/browser_check.py",
+  "browser": "Chromium 159.0.8154.6",
+  "ranAt": "2026-11-28T10:18:17+00:00",
+  "summary": "8/8 passed",
   "checks": [
-    { "name": "One displayed price per product", "relatesTo": "DEF-01 regression", "result": "PASS" },
-    { "name": "Field-level name error visible and cart preserved", "relatesTo": "DEF-02 regression, TC-02", "result": "PASS" },
-    { "name": "Empty cart and blank name show both errors", "relatesTo": "VAL-04 (same scenario as manual MT-02)", "result": "PASS" },
-    { "name": "Typing 10 keeps focus and exact total", "relatesTo": "CART-05", "result": "PASS" },
-    { "name": "Quantity 0 removes row only after leaving the field", "relatesTo": "CART-06", "result": "PASS" },
-    { "name": "Exact mixed paise totals", "relatesTo": "TC-03, CART-01", "result": "PASS" },
-    { "name": "Rapid double-click gives one reference; Start New Order resets", "relatesTo": "ORD-02, ORD-03 (same scenario as manual MT-03)", "result": "PASS" },
-    { "name": "Checkout succeeds after fixing validation; cart kept and corrected name accepted", "relatesTo": "VAL-03, TC-01", "result": "PASS" }
+    {
+      "name": "One displayed price per product",
+      "relatesTo": "DEF-01 regression",
+      "result": "PASS",
+      "seconds": 0.26
+    },
+    {
+      "name": "Field-level name error visible and cart preserved",
+      "relatesTo": "DEF-02 regression, TC-02",
+      "result": "PASS",
+      "seconds": 0.28
+    },
+    {
+      "name": "Empty cart and blank name show both errors",
+      "relatesTo": "VAL-04 (same scenario as manual MT-02)",
+      "result": "PASS",
+      "seconds": 0.2
+    },
+    {
+      "name": "Typing 10 keeps focus and exact total",
+      "relatesTo": "CART-05",
+      "result": "PASS",
+      "seconds": 0.27
+    },
+    {
+      "name": "Quantity 0 removes row only after leaving the field",
+      "relatesTo": "CART-06",
+      "result": "PASS",
+      "seconds": 0.26
+    },
+    {
+      "name": "Exact mixed paise totals (2 notebooks + 3 mugs = ₹798.97)",
+      "relatesTo": "TC-03, CART-01",
+      "result": "PASS",
+      "seconds": 0.29
+    },
+    {
+      "name": "Rapid double-click gives one reference; Start New Order resets",
+      "relatesTo": "ORD-02, ORD-03 (same scenario as manual MT-03)",
+      "result": "PASS",
+      "seconds": 0.33
+    },
+    {
+      "name": "Checkout succeeds after fixing validation; cart kept and corrected name accepted",
+      "relatesTo": "VAL-03, TC-01",
+      "result": "PASS",
+      "seconds": 0.28
+    }
   ],
   "errors": []
 }

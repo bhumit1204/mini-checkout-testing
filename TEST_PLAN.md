@@ -49,7 +49,8 @@ A single-page, frontend-only checkout with two synthetic products. This plan cov
   - `retries: 0`, so a flaky test fails instead of being hidden. Stability is checked with `--repeat-each=3`.
   - The three checks named in the brief are tagged `@required` and can be run alone with `npm run test:required`.
 - **Manual:** the two scenarios the brief asks for (empty cart, rapid double-click) plus exploratory checks for keyboard use, mobile layout and Firefox. Each one is recorded on video or in screenshots.
-- **Extra smoke check (optional):** a separate Python Playwright script ran 8 checks against Chromium. Its results are in `evidence/browser-check-results.json`. It is an automated check, not a manual test.
+- **Extra smoke check (Python):** `extra/browser_check.py` runs 8 checks in Chromium, each in a fresh context, and writes `evidence/browser-check-results.json`. It is an automated check, not a manual test.
+
 
 ## 5. Automated test cases
 

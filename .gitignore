@@ -51,3 +51,4 @@ coverage/
 # Package manager cache
 .npm/
 .pnpm-store/
+__pycache__/

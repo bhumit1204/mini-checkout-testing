@@ -30,6 +30,7 @@ The hackathon allows AI tools if their use is disclosed and the participant can 
   - It reviewed my code and flagged DEF-01, DEF-02 and ISS-01 (the quantity row being rebuilt on every keystroke). I made all the fixes myself.
   - It suggested storing money in integer paise and using prices like ₹249.50 and ₹99.99 so rounding bugs would show in the totals.
   - It suggested an approach for live quantity editing with a short example handler, which I adapted.
+  - Review and edit the extra Python smoke check `extra/browser_check.py`, which repeats 8 key scenarios as an independent second check. I ran it locally (8/8 passed) and reviewed each check against the test plan.
 - **Accessibility review:** It pointed out issues with button names, live regions, focus handling, contrast, the missing focus style on the quantity box, and the Remove button size. I fixed them.
 - **Test guidance:**
   - It suggested cases to cover and gave a few example tests as a pattern (TC-01, the TC-03 before/after check, ORD-01's same-tick double submit). I wrote the rest of the suite.
