@@ -1,38 +1,18 @@
 {
-  "browser": "System Chromium, Playwright Python client",
+  "type": "automated smoke check (not manual testing)",
+  "tool": "Playwright, Python client",
+  "browser": "System Chromium",
+  "date": "2026-11-28",
+  "note": "Independent extra check alongside the main JavaScript Playwright suite. Check names are mapped to the matching IDs in TEST_PLAN.md.",
   "checks": [
-    [
-      "DEF-01 product prices have one displayed value",
-      "PASS"
-    ],
-    [
-      "DEF-02 field-level name error visible and cart preserved",
-      "PASS"
-    ],
-    [
-      "Manual MT-01 empty cart & blank name show both errors",
-      "PASS"
-    ],
-    [
-      "Sequential typing 10 keeps focus and exact total",
-      "PASS"
-    ],
-    [
-      "Quantity 0 removes row only after commit/blur",
-      "PASS"
-    ],
-    [
-      "Exact mixed paise totals",
-      "PASS"
-    ],
-    [
-      "Manual MT-02 rapid double-click yields one reference and reset works",
-      "PASS"
-    ],
-    [
-      "Successful checkout after validation preserves cart and accepts corrected name",
-      "PASS"
-    ]
+    { "name": "One displayed price per product", "relatesTo": "DEF-01 regression", "result": "PASS" },
+    { "name": "Field-level name error visible and cart preserved", "relatesTo": "DEF-02 regression, TC-02", "result": "PASS" },
+    { "name": "Empty cart and blank name show both errors", "relatesTo": "VAL-04 (same scenario as manual MT-02)", "result": "PASS" },
+    { "name": "Typing 10 keeps focus and exact total", "relatesTo": "CART-05", "result": "PASS" },
+    { "name": "Quantity 0 removes row only after leaving the field", "relatesTo": "CART-06", "result": "PASS" },
+    { "name": "Exact mixed paise totals", "relatesTo": "TC-03, CART-01", "result": "PASS" },
+    { "name": "Rapid double-click gives one reference; Start New Order resets", "relatesTo": "ORD-02, ORD-03 (same scenario as manual MT-03)", "result": "PASS" },
+    { "name": "Checkout succeeds after fixing validation; cart kept and corrected name accepted", "relatesTo": "VAL-03, TC-01", "result": "PASS" }
   ],
   "errors": []
 }

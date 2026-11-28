@@ -249,7 +249,6 @@ test.describe('Order integrity', () => {
   });
 });
 
-// ───────────────────────── Defect regressions ─────────────────────────
 test.describe('Defect regressions', () => {
 
   test('DEF-01 regression: one price per product, from the JS source', async ({ page }) => {
