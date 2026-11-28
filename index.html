@@ -12,7 +12,7 @@
   <header class="site-header">
     <div class="container header-content">
       <a href="#shop" class="brand" aria-label="LUMEN collection">LUMEN<span class="brand-dot">.</span></a>
-      <span class="header-label">The Everyday Collection</span>
+      <span class="header-label">Everyday things</span>
       <div class="cart-indicator">
         <span aria-hidden="true">🛍️</span>
         <span id="cart-count" class="cart-count" aria-live="polite">0</span>
@@ -22,24 +22,24 @@
   </header>
 
   <main class="container">
-    <section class="hero animate-reveal" aria-labelledby="page-title">
-      <span class="eyebrow">THE LUMEN EXPERIENCE</span>
-      <h1 id="page-title">Good things, <span class="accent-text">simply delivered.</span></h1>
-      <p class="hero-description">Thoughtfully selected essentials for everyday living. Add your favourites and enjoy a seamless checkout.</p>
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">Small shop, simple checkout</span>
+      <h1 id="page-title">Little things for <span class="accent-text">your desk.</span></h1>
+      <p class="hero-description">Just a notebook and a mug for now. Pick what you like, add your name and you're done.</p>
     </section>
 
     <div class="checkout-layout">
       <section id="shop" class="products-section" aria-labelledby="products-heading">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">01 / DISCOVER</span>
-            <h2 id="products-heading">Our Collection</h2>
+            <span class="eyebrow">Shop</span>
+            <h2 id="products-heading">Products</h2>
           </div>
-          <span class="item-label">2 essentials</span>
+          <span class="item-label">2 items</span>
         </div>
 
         <div class="product-grid">
-          <article class="product-card animate-card" data-product-id="notebook">
+          <article class="product-card" data-product-id="notebook">
             <div class="product-image notebook-image">
               <span class="product-tag">BESTSELLER</span>
               <span class="product-visual" aria-hidden="true">📓</span>
@@ -49,16 +49,16 @@
                 <h3>Studio Notebook</h3>
                 <span class="product-price" data-price-for="notebook"></span>
               </div>
-              <p class="product-description">Capture your ideas, one page at a time.</p>
+              <p class="product-description">Plain pages, sturdy cover. Good for notes and sketches.</p>
               <button type="button" class="add-to-cart-btn" data-product-id="notebook" data-testid="add-notebook">
                 Add to Cart<span class="sr-only"> – Studio Notebook</span><span aria-hidden="true"> +</span>
               </button>
             </div>
           </article>
 
-          <article class="product-card animate-card" data-product-id="mug">
+          <article class="product-card" data-product-id="mug">
             <div class="product-image mug-image">
-              <span class="product-tag">EVERYDAY FAVOURITE</span>
+              <span class="product-tag">POPULAR</span>
               <span class="product-visual" aria-hidden="true">☕</span>
             </div>
             <div class="product-details">
@@ -66,7 +66,7 @@
                 <h3>Ceramic Mug</h3>
                 <span class="product-price" data-price-for="mug"></span>
               </div>
-              <p class="product-description">A little warmth in every moment.</p>
+              <p class="product-description">A solid mug for your morning tea or coffee.</p>
               <button type="button" class="add-to-cart-btn" data-product-id="mug" data-testid="add-mug">
                 Add to Cart<span class="sr-only"> – Ceramic Mug</span><span aria-hidden="true"> +</span>
               </button>
@@ -75,11 +75,11 @@
         </div>
       </section>
 
-      <section class="checkout-section animate-reveal" aria-labelledby="checkout-heading">
+      <section class="checkout-section" aria-labelledby="checkout-heading">
         <div class="checkout-panel">
           <div class="section-heading">
             <div>
-              <span class="eyebrow">02 / YOUR ORDER</span>
+              <span class="eyebrow">Checkout</span>
               <h2 id="checkout-heading">Your Cart</h2>
             </div>
             <span class="secure-label">Demo checkout</span>
@@ -97,7 +97,13 @@
               </thead>
               <tbody id="cart-items" data-testid="cart-items">
                 <tr id="empty-cart-row">
-                  <td colspan="4"><div class="empty-cart"><span aria-hidden="true">🛒</span><p>Your cart is feeling a little empty.</p><span>Add something you love to get started.</span></div></td>
+                  <td colspan="4">
+                    <div class="empty-cart">
+                      <span aria-hidden="true">🛒</span>
+                      <p>Your cart is feeling a little empty.</p>
+                      <span>Add something to get started.</span>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -110,9 +116,9 @@
 
           <form id="checkout-form" novalidate>
             <div class="customer-details">
-              <span class="eyebrow">03 / YOUR DETAILS</span>
-              <h3>Almost there.</h3>
-              <p>Just one more detail before we confirm your order.</p>
+              <span class="eyebrow">Your details</span>
+              <h3>Almost there</h3>
+              <p>We only need your name for this order.</p>
               <div class="form-group">
                 <label for="customer-name">Full name <span class="required-indicator" aria-hidden="true">*</span></label>
                 <input type="text" id="customer-name" name="customerName" placeholder="Enter your full name"
@@ -125,15 +131,15 @@
             <button type="submit" id="place-order-btn" class="place-order-btn" data-testid="place-order">
               <span class="button-text">Place Order</span><span aria-hidden="true">→</span>
             </button>
-            <p class="checkout-disclaimer">This is a simulated order. No real payment or purchase.</p>
+            <p class="checkout-disclaimer">This is a demo order. No real payment is taken.</p>
           </form>
 
           <section id="order-confirmation" class="order-confirmation" role="status" aria-live="polite"
             aria-label="Order confirmation" data-testid="order-confirmation" hidden>
             <div class="success-icon" aria-hidden="true">✓</div>
-            <span class="eyebrow">ORDER COMPLETE</span>
+            <span class="eyebrow">Order complete</span>
             <h2 id="confirmation-heading" tabindex="-1">Order confirmed!</h2>
-            <p>Thank you for shopping with LUMEN. Your simulated order has been placed.</p>
+            <p>Thanks for shopping with LUMEN. Your demo order has been placed.</p>
             <div class="reference-box">
               <span>ORDER REFERENCE</span>
               <strong id="order-reference" data-testid="order-reference"></strong>
@@ -145,6 +151,11 @@
     </div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-content"><span>LUMEN © 2026</span><span>Made for the little things that matter.</span><span>Mini Checkout Demo</span></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>LUMEN © 2026</span>
+      <span>Mini Checkout Demo</span>
+    </div>
+  </footer>
 </body>
 </html>
