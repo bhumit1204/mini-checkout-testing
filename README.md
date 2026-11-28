@@ -6,6 +6,8 @@ Customers can add two products, change quantities, see exact line and order tota
 
 No backend, database, payments or external services. Plain HTML, CSS and JavaScript; tests use Playwright.
 
+**Live demo:** https://mini-checkout-testing.vercel.app
+
 ---
 
 ## Quick start
