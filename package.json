@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "playwright test",
+    "test:required": "playwright test --grep @required",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report"
   },
