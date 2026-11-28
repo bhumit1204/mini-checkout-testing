@@ -3,7 +3,7 @@
 :root {
   --text: #222;
   --muted: #6b6a64;
-  --light: #9b998f;
+  --light: #6b6a64;
   --bg: #f5f3ee;
   --card: #fff;
   --border: #e3e0d8;
@@ -440,7 +440,7 @@ button:active:not(:disabled) {
 }
 
 .remove-item-btn {
-  padding: 0;
+  padding: 6px 8px;
   border: 0;
   background: none;
   color: var(--light);
@@ -662,6 +662,10 @@ input:focus-visible {
   outline: none;
 }
 
+.quantity-control:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(47, 93, 70, 0.15);
+}
 /* Footer */
 
 .site-footer {

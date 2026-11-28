@@ -3,6 +3,8 @@ const { test, expect } = require('@playwright/test');
 test.beforeEach(async ({ page }) => {
   // Fresh isolated browser context and page for each test.
   await page.goto('/');
+  await expect(page.getByTestId('order-total')).toHaveText('₹0.00');
+  await expect(page.getByText('Your cart is feeling a little empty.')).toBeVisible();
 });
 
 test('TC-01: successful checkout shows exactly one confirmation with a reference', async ({ page }) => {
@@ -209,6 +211,50 @@ test.describe('Cart maths', () => {
   });
 });
 
+test('ORD-01: Two submits in the same tick create one order', async ({ page }) => {
+  await page.getByRole('button', {
+    name: 'Add to Cart – Studio Notebook'
+  }).click();
+
+  await page.getByLabel('Full name').fill('Asha Test');
+
+  await expect(page.getByTestId('order-total'))
+    .toHaveText('₹249.50');
+
+  const references = await page.evaluate(() => {
+    const form = document.querySelector('#checkout-form');
+    const reference = document.querySelector('#order-reference');
+
+    form.requestSubmit();
+    const first = reference.textContent;
+
+    form.requestSubmit();
+    const second = reference.textContent;
+
+    return { first, second };
+  });
+
+  expect(references.first).toMatch(/^LUM-[A-Z0-9]+$/);
+  expect(references.second).toBe(references.first);
+
+  await expect(page.getByTestId('order-confirmation'))
+    .toBeVisible();
+
+  await expect(page.getByTestId('order-confirmation'))
+    .toHaveCount(1);
+
+  await expect(page.getByTestId('order-reference'))
+    .toHaveText(references.first);
+
+  await expect(page.getByRole('heading', {
+    name: 'Order confirmed!'
+  })).toHaveCount(1);
+
+  await expect(page.locator('#checkout-form'))
+    .toBeHidden();
+});
+
+
 test.describe('Order integrity', () => {
   test('ORD-02: Start New Order returns to a clean checkout', async ({ page }) => {
     await page.getByRole('button', { name: 'Add to Cart – Studio Notebook' }).click();
@@ -234,4 +280,31 @@ test.describe('Order integrity', () => {
     })).toBeEnabled();
     await expect(page.getByRole('button', { name: 'Place Order' })).toBeEnabled();
   });
+});
+
+
+test('ORD-03: rapid double-click on Place Order shows one confirmation', async ({ page }) => {
+  await page.getByRole('button', {
+    name: 'Add to Cart – Studio Notebook'
+  }).click();
+  await page.getByLabel('Full name').fill('Asha Test');
+  await expect(page.getByTestId('order-total'))
+    .toHaveText('₹249.50');
+  const placeOrderButton = page.getByRole('button', {
+    name: 'Place Order'
+  });
+  await placeOrderButton.dblclick();
+  const confirmation = page.getByTestId('order-confirmation');
+  const reference = page.getByTestId('order-reference');
+  await expect(confirmation).toBeVisible();
+  await expect(confirmation).toHaveCount(1);
+  await expect(page.getByRole('heading', {
+    name: 'Order confirmed!'
+  })).toBeVisible();
+  await expect(reference).toHaveText(/^LUM-[A-Z0-9]+$/);
+  const originalReference = await reference.textContent();
+  await expect(page.locator('#checkout-form')).toBeHidden();
+  await expect(reference).toHaveText(originalReference);
+  await expect(page.getByTestId('order-confirmation'))
+    .toHaveCount(1);
 });
