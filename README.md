@@ -13,7 +13,7 @@ No backend, database, payments or external services. Plain HTML, CSS and JavaScr
 **Requirements:** Node.js 18 or newer (tested on v22.20.0), Git.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/bhumit1204/mini-checkout-testing.git
 cd mini-checkout-testing
 npm install
 npx playwright install        # one-time: downloads Chromium, Firefox and WebKit
@@ -35,6 +35,7 @@ You can also open `index.html` directly in a browser; it needs no build step.
 | Stability check: everything 3 times | `npx playwright test --repeat-each=3` | 216 passed, 0 flaky |
 | Watch the tests run in a browser | `npm run test:headed` | — |
 | Open the HTML report | `npm run report` | — |
+| CI on every push (Ubuntu, all 4 projects) | GitHub Actions | see the Actions tab |
 
 Playwright starts the app automatically before the tests, so `npm start` is not needed for testing.
 
